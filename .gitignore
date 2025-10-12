@@ -1,3 +1,7 @@
+node_modules/
+dist
+.idea
+
 /tmp
 /out-tsc
 /node_modules
@@ -8,7 +12,6 @@ yarn-debug.log*
 yarn-error.log*
 /.pnp
 .pnp.js
-.idea
 .vscode/*
 
 
@@ -20,3 +23,4 @@ src/**/*.js
 src/**/*.js.map
 
 /vitest.config.js
+/vitest.setup.js
