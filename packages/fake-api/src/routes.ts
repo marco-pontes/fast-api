@@ -3,7 +3,7 @@ import { glob } from 'glob';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { createRequire } from 'module';
-import { tryRegisterTsNode } from '@vivid-pixel/commons';
+import { tryRegisterTsNode } from '@vivid-front/commons';
 import type { RouteDefinition, RouteHandlers } from '@/types.js';
 
 /**

@@ -1,4 +1,4 @@
-import { getCollections } from '@vivid-pixel/fake-api';
+import { getCollections } from '@vivid-front/fake-api';
 export const get = async (req, res) => {
     const { id } = req.params;
     const { users } = getCollections();

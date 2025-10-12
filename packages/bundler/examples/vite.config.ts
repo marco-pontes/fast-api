@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { setupHttpClientEndpoints } from '@vivid-pixel/bundler';
+import { setupHttpClientEndpoints } from '@vivid-front/bundler';
 
 // Example Vite config for a consumer app using fake-api HTTP client
 // It injects __SIMPLE_FAKE_API_HTTP__ from a config object you build here (optionally using env vars).

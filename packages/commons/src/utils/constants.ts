@@ -1,10 +1,10 @@
-import type { FakeApiConfig } from '@/types.js';
+import type { VividFrontConfig } from '@/types.js';
 
 /**
  * Configurações padrão para a Fast API.
  * Estas configurações serão usadas se não forem definidas via injeção do bundler.
  */
-export const DEFAULT_CONFIG: FakeApiConfig = {
+export const DEFAULT_CONFIG: VividFrontConfig = {
   port: 5000,
   apiDir: 'api',
   wildcardChar: '_',

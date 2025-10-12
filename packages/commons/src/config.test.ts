@@ -21,7 +21,7 @@ let errorSpy: MockInstance;
 // Helper to mock the config loader return value before importing loadConfigFromFile
 const mockLoader = (value: any) => {
   vi.doMock('./utils/fake-api-config-file', () => ({
-    loadFakeApiConfigSync: () => value,
+    loadVividFrontConfigSync: () => value,
   }));
 };
 

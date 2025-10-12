@@ -1,4 +1,4 @@
-# @vivid-pixel/fake-api
+# @vivid-front/fake-api
 
 Create a simple fake API from your filesystem structure. Includes a CLI and runtime to spin up an Express server and map routes from files.
 
@@ -8,9 +8,9 @@ What it is
 - Supports collections loading and dynamic route mapping.
 
 Install
-- npm: npm install -D @vivid-pixel/fake-api
-- yarn: yarn add -D @vivid-pixel/fake-api
-- pnpm: pnpm add -D @vivid-pixel/fake-api
+- npm: npm install -D @vivid-front/fake-api
+- yarn: yarn add -D @vivid-front/fake-api
+- pnpm: pnpm add -D @vivid-front/fake-api
 
 CLI
 - After installing, use the CLI:
@@ -21,7 +21,7 @@ npx fake-api
 
 Basic usage (programmatic)
 ```ts
-import { initialize, start } from '@vivid-pixel/fake-api';
+import { initialize, start } from '@vivid-front/fake-api';
 
 await initialize();
 start();

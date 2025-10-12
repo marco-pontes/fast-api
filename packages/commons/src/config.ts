@@ -1,6 +1,6 @@
 import { DEFAULT_CONFIG, VALID_WILDCARD_CHARS } from './utils/constants.js';
-import type { FakeApiConfig } from '@/types.js';
-import { loadFakeApiConfigSync } from './utils/fake-api-config-file.js';
+import type { VividFrontConfig } from '@/types.js';
+import { loadVividFrontConfigSync } from './utils/fake-api-config-file.js';
 import path from "path";
 import fs from "fs";
 
@@ -9,10 +9,10 @@ export function loadUserConfigFile(): any {
     const DEBUG = !!(process && (process.env.SIMPLE_FAKE_API_DEBUG || process.env.SIMPLE_FAKE_API_BUNDLER_DEBUG));
     const cfg = loadConfigFromFile();
     if (cfg) {
-        if (DEBUG) { try { console.log('fake-api/bundler[debug]: loadFakeApiConfigSync returned a config object'); } catch {} }
+        if (DEBUG) { try { console.log('fake-api/bundler[debug]: loadVividFrontConfigSync returned a config object'); } catch {} }
         return cfg;
     }
-    if (DEBUG) { try { console.log('fake-api/bundler[debug]: loadFakeApiConfigSync returned undefined; building tried paths list'); } catch {} }
+    if (DEBUG) { try { console.log('fake-api/bundler[debug]: loadVividFrontConfigSync returned undefined; building tried paths list'); } catch {} }
     const tried = [
         path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.js'),
         path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.cjs'),
@@ -37,15 +37,15 @@ export function loadUserConfigFile(): any {
 
 /**
  * Lê e valida as configurações da Simple Fake API a partir do arquivo fake-api.config.* de forma síncrona.
- * @returns {FakeApiConfig} O objeto de configuração validado.
+ * @returns {VividFrontConfig} O objeto de configuração validado.
  * @throws {Error} Se o caractere curinga for inválido, o processo é encerrado.
  */
-export const loadConfigFromFile = (): FakeApiConfig => {
-  let config: FakeApiConfig = { ...DEFAULT_CONFIG };
+export const loadConfigFromFile = (): VividFrontConfig => {
+  let config: VividFrontConfig = { ...DEFAULT_CONFIG };
 
-  const userConfig = loadFakeApiConfigSync();
+  const userConfig = loadVividFrontConfigSync();
   if (userConfig) {
-    config = { ...config, ...userConfig } as FakeApiConfig;
+    config = { ...config, ...userConfig } as VividFrontConfig;
   } else {
     console.info('Configuração não encontrada. Usando configurações padrão.');
   }

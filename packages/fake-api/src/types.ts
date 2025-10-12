@@ -1,18 +1,8 @@
 import express from 'express';
-
-export interface FakeApiConfig {
-    port: number;
-    apiDir: string;
-    collectionsDir: string;
-    wildcardChar: string;
-    routeFileExtension?: 'js' | 'ts';
-    http?: {
-        endpoints: Record<string, Record<string, { baseUrl: string; headers?: Record<string, string> }>>;
-    };
-}
+import type { VividFrontConfig } from "@vivid-front/commons";
 
 export interface FakeApi {
-  config: FakeApiConfig;
+  config: VividFrontConfig;
   app: express.Express;
   collections: object;
 }

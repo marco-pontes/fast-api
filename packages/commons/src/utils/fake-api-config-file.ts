@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import type { FakeApiConfig } from '@/types';
+import type { VividFrontConfig } from '@/types';
 import { resolveBaseDir } from './compatibility.js';
 import { createRequire } from 'module';
 
@@ -25,7 +25,7 @@ export function getConfigCandidatePaths(baseDir?: string): string[] {
   ];
 }
 
-export function loadFakeApiConfigSync(): Partial<FakeApiConfig> | undefined {
+export function loadVividFrontConfigSync(): Partial<VividFrontConfig> | undefined {
   const DEBUG = !!(process && (process.env.SIMPLE_FAKE_API_DEBUG || process.env.SIMPLE_FAKE_API_BUNDLER_DEBUG));
   try {
     const req = createRequire(import.meta.url);
@@ -56,7 +56,7 @@ export function loadFakeApiConfigSync(): Partial<FakeApiConfig> | undefined {
         const cfg = mod && (mod.default ?? mod);
         if (cfg && typeof cfg === 'object') {
           if (DEBUG) { try { console.log(`fake-api/bundler[debug]: loaded OK via jiti: ${p}`); } catch {} }
-          return cfg as Partial<FakeApiConfig>;
+          return cfg as Partial<VividFrontConfig>;
         }
       } catch (e: any) {
         if (DEBUG) { try { console.log(`fake-api/bundler[debug]: load failed for ${p} (jiti): ${e?.code || ''} ${e?.message || e}`); } catch {} }

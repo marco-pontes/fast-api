@@ -1,6 +1,6 @@
 // Lightweight HTTP client factory with environment-aware base URLs
-// Usage in consumer: import { http } from '@vivid-pixel/fake-api/http'
-// or: import { httpClient } from '@vivid-pixel/fake-api'
+// Usage in consumer: import { http } from '@vivid-front/fake-api/http'
+// or: import { httpClient } from '@vivid-front/fake-api'
 
 import type {
   HttpMethod,
@@ -10,8 +10,8 @@ import type {
   CreateOptions,
   Client,
 } from '@/types.js';
-import { isNodeRuntime } from '@vivid-pixel/commons';
-import { loadConfigFromFile } from '@vivid-pixel/commons';
+import { isNodeRuntime } from '@vivid-front/commons';
+import { loadConfigFromFile } from '@vivid-front/commons';
 // HTTP client reads build-time injected config; no legacy package.json support
 // Re-export the Client type for consumers importing from the http subpath
 export type { Client } from '@/types.js';
@@ -111,7 +111,7 @@ const buildFactory = (config: HttpClientConfig, defaultBaseUrl?: string) => {
 
 function resolveInjectedConfig(): any | undefined {
   try {
-    // Value should be injected at build time by bundlers using the helper in bundler subpath (@vivid-pixel/fake-api/bundler)
+    // Value should be injected at build time by bundlers using the helper in bundler subpath (@vivid-front/fake-api/bundler)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const anyGlobal: any = (typeof globalThis !== 'undefined') ? (globalThis as any) : {};
     return anyGlobal.__SIMPLE_FAKE_API_HTTP__;

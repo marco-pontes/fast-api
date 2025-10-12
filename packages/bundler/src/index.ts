@@ -4,7 +4,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { loadUserConfigFile } from '@vivid-pixel/commons';
+import { loadUserConfigFile } from '@vivid-front/commons';
 
 import type { InjectedHttpConfig, FullConfigFileShape } from './types.js';
 
@@ -30,7 +30,7 @@ function buildHttpForEnv(cfg: FullConfigFileShape, envName: string): InjectedHtt
 // Plugin-style helper to generate define map for bundlers from the user's config file and environment name.
 // Vite example:
 //   import { defineConfig } from 'vite';
-//   import { setupHttpClientEndpoints } from '@vivid-pixel/fake-api/bundler';
+//   import { setupHttpClientEndpoints } from '@vivid-front/fake-api/bundler';
 //   export default defineConfig(() => ({
 //     define: { ...setupHttpClientEndpoints(process.env.NODE_ENV || 'development') },
 //   }));

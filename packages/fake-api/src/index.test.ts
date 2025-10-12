@@ -36,7 +36,7 @@ vi.mock('./bootstrap.js', () => ({}));
 // import after mocks
 import { initialize, start, getCollections, __resetForTests } from './index';
 import express from 'express';
-import { loadConfig } from './config';
+import { loadConfigFromFile } from '@vivid-front/commons';
 import { mapRoutes, addExpressRoutes } from './routes';
 import { loadCollections } from '@/collections';
 
@@ -59,7 +59,7 @@ describe('index (initialize/start)', () => {
   it('initialize sets up express, loads config, collections and maps routes', async () => {
     await initialize();
 
-    expect(loadConfig).toHaveBeenCalled();
+    expect(loadConfigFromFile).toHaveBeenCalled();
     expect(loadCollections).toHaveBeenCalledWith('api', 'collections');
 
     // express app created and json middleware used
@@ -82,7 +82,7 @@ describe('index (initialize/start)', () => {
   });
 
   it('initialize handles error by exiting process', async () => {
-    (loadConfig as any).mockImplementationOnce(() => {
+    (loadConfigFromFile as any).mockImplementationOnce(() => {
       throw new Error('boom');
     });
 

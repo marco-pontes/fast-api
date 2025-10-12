@@ -36,7 +36,7 @@ describe('utils/bundler setupHttpClientEndpoints', () => {
     delete (process.env as any).INIT_CWD;
 
     // Import subject
-    const mod = await import('./bundler');
+    const mod = await import('./index');
     const { setupHttpClientEndpoints } = mod as any;
 
     const defineObj = setupHttpClientEndpoints('development');

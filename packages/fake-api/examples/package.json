@@ -8,7 +8,7 @@
     "api": "fake-api"
   },
   "dependencies": {
-    "@vivid-pixel/fake-api": "^1.4.0"
+    "@vivid-front/fake-api": "^1.4.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

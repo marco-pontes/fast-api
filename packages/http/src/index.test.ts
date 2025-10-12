@@ -6,7 +6,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 const originalEnv = { ...process.env };
 let fetchSpy: any;
 
-describe('http-client', () => {
+describe('index', () => {
   beforeEach(() => {
     process.env = { ...originalEnv } as any;
     fetchSpy = vi.fn(async () => ({ ok: true, status: 200 } as any));
@@ -23,7 +23,7 @@ describe('http-client', () => {
     // @ts-ignore
     globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
     delete process.env.NODE_ENV; // ensure dev
-    const { create } = await import('./http-client');
+    const { create } = await import('./index');
     const client = create('api');
     await client.get('/users');
     expect(fetchSpy).toHaveBeenCalledWith('http://injected/users', expect.objectContaining({ method: 'GET' }));
@@ -51,7 +51,7 @@ describe('http-client', () => {
 
     try {
       vi.resetModules();
-      const { create: createClient } = await import('./http-client');
+      const { create: createClient } = await import('./index');
       const client = createClient('anything');
       await client.get('/ping');
       expect(fetchSpy).toHaveBeenCalledWith('http://localhost:5051/ping', expect.objectContaining({ method: 'GET' }));
@@ -69,9 +69,9 @@ describe('http-client', () => {
     delete globalThis.__SIMPLE_FAKE_API_HTTP__;
     vi.resetModules();
     vi.doMock('./utils/fake-api-config-file', () => ({
-      loadFakeApiConfigSync: () => undefined,
+      loadVividFrontConfigSync: () => undefined,
     }));
-    const { create: createClient } = await import('./http-client');
+    const { create: createClient } = await import('./index');
     expect(() => createClient('missing')).toThrow(
       'fake-api/http: no configuration provided. Provide build-time config via setupHttpClientEndpoints in your bundler or inject __SIMPLE_FAKE_API_HTTP__',
     );
@@ -82,7 +82,7 @@ describe('http-client', () => {
     // @ts-ignore
     globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
     delete process.env.NODE_ENV;
-    const { create } = await import('./http-client');
+    const { create } = await import('./index');
     const client = create('api');
     await client.post('/a', { a: 1 });
     await client.put('/b', { b: 2 });
@@ -99,7 +99,7 @@ describe('http-client', () => {
   it('throws when endpoint name not found under injected config', async () => {
     // @ts-ignore
     globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { known: { baseUrl: 'http://x' } } };
-    const { create } = await import('./http-client');
+    const { create } = await import('./index');
     expect(() => create('missing')).toThrow(/endpoint "missing" not found/);
     // @ts-ignore
     delete globalThis.__SIMPLE_FAKE_API_HTTP__;

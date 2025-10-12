@@ -1,9 +1,9 @@
 // Example configuration file for fake-api (TypeScript)
 // Export a typed config object. This is for reference; the library's bundler helper expects a JS (.cjs or .js) at build time.
 
-import type { FakeApiConfig } from '@vivid-pixel/fake-api';
+import type { VividFrontConfig } from '@vivid-front/commons';
 
-const config: FakeApiConfig = {
+const config: VividFrontConfig = {
   port: 5000,
   apiDir: 'api',
   collectionsDir: 'collections',

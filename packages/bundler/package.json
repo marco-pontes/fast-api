@@ -1,5 +1,5 @@
 {
-  "name": "@vivid-pixel/bundler",
+  "name": "@vivid-front/bundler",
   "version": "1.4.0",
   "description": "A Node.js library for creating fake APIs from file structure.",
   "main": "dist/index.js",
@@ -30,7 +30,7 @@
   "author": "Marco Aurelio Pontes",
   "license": "MIT",
   "dependencies": {
-    "@vivid-pixel/commons": "^1.0.0"
+    "@vivid-front/commons": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",
@@ -55,12 +55,12 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vivid-pixel/fake-api.git"
+    "url": "git+https://github.com/vivid-front/fake-api.git"
   },
   "bugs": {
-    "url": "https://github.com/vivid-pixel/fake-api/issues"
+    "url": "https://github.com/vivid-front/fake-api/issues"
   },
-  "homepage": "https://github.com/vivid-pixel/fake-api#readme",
+  "homepage": "https://github.com/vivid-front/fake-api#readme",
   "engines": {
     "node": ">=22.18.0"
   },

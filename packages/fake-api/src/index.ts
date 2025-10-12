@@ -1,9 +1,9 @@
 import './bootstrap.js';
 import express from 'express';
-import { loadConfigFromFile } from '@vivid-pixel/commons';
+import { loadConfigFromFile } from '@vivid-front/commons';
 import { addExpressRoutes, mapRoutes } from './routes.js';
 import { loadCollections } from '@/collections';
-import type { FakeApi, FakeApiConfig } from '@/types.js';
+import type { FakeApi } from '@/types.js';
 
 // Uma variável de escopo do módulo para armazenar a instância do FakeApi após a inicialização.
 let fastApi: FakeApi | null = null;
@@ -78,5 +78,3 @@ export const start = (): void => {
     console.log(`URL base: http://localhost:${config.port}`);
   });
 };
-
-export type {FakeApiConfig}

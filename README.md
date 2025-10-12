@@ -1,12 +1,12 @@
 # Vivid Pixel Monorepo
 
-This monorepo hosts four related packages under the @vivid-pixel scope. Together, they provide a modular toolkit for creating and consuming simple fake APIs during development.
+This monorepo hosts four related packages under the @vivid-front scope. Together, they provide a modular toolkit for creating and consuming simple fake APIs during development.
 
 Packages
-- @vivid-pixel/commons: Shared utilities for config loading and common types used by the other packages.
-- @vivid-pixel/bundler: Helpers to inject HTTP client endpoint configuration at build time via bundlers (Vite/Webpack).
-- @vivid-pixel/http: Minimal HTTP server utilities used by the fake API runtime.
-- @vivid-pixel/fake-api: The main developer tool and CLI to spin up a fake API from a file/folder structure.
+- @vivid-front/commons: Shared utilities for config loading and common types used by the other packages.
+- @vivid-front/bundler: Helpers to inject HTTP client endpoint configuration at build time via bundlers (Vite/Webpack).
+- @vivid-front/http: Minimal HTTP server utilities used by the fake API runtime.
+- @vivid-front/fake-api: The main developer tool and CLI to spin up a fake API from a file/folder structure.
 
 Getting started
 - Install: Use your favorite package manager in each package or via your app.

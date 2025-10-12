@@ -1,22 +1,22 @@
-# @vivid-pixel/bundler
+# @vivid-front/bundler
 
 Helpers to inject HTTP client endpoint configuration into builds (Vite/Webpack) so your app can call the Fake API with correct base URLs per environment.
 
 What it is
 - Reads your fake-api.config.* file and emits a define map for bundlers.
-- Produces a global constant __SIMPLE_FAKE_API_HTTP__ that @vivid-pixel/http clients can read at runtime.
+- Produces a global constant __SIMPLE_FAKE_API_HTTP__ that @vivid-front/http clients can read at runtime.
 
 Install
-- npm: npm install @vivid-pixel/bundler
-- yarn: yarn add @vivid-pixel/bundler
-- pnpm: pnpm add @vivid-pixel/bundler
+- npm: npm install @vivid-front/bundler
+- yarn: yarn add @vivid-front/bundler
+- pnpm: pnpm add @vivid-front/bundler
 
 Vite usage
 - vite.config.ts:
 
 ```ts
 import { defineConfig } from 'vite';
-import { setupHttpClientEndpoints } from '@vivid-pixel/bundler';
+import { setupHttpClientEndpoints } from '@vivid-front/bundler';
 
 export default defineConfig(({ mode }) => ({
   define: {
@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => ({
 
 Webpack usage
 ```js
-const { setupHttpClientEndpoints } = require('@vivid-pixel/bundler');
+const { setupHttpClientEndpoints } = require('@vivid-front/bundler');
 
 module.exports = (env) => ({
   plugins: [
