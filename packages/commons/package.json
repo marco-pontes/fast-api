@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "start": "npm run build && node dist/index.js",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -48,7 +49,7 @@
   },
   "files": [
     "dist/**",
-    "readme.md",
+    "README.md",
     "LICENSE",
     "package.json"
   ],

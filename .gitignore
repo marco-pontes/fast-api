@@ -24,3 +24,5 @@ src/**/*.js.map
 
 /vitest.config.js
 /vitest.setup.js
+
+./fake-api.config.cjs

@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "start": "npm run build && node dist/index.js",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -37,12 +38,12 @@
     "express": "^5.1.0",
     "glob": "^11.0.0",
     "json-schema-faker": "^0.5.9",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "@vivid-pixel/commons": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",
     "@types/express": "^5.0.0",
-    "@vivid-pixel/commons": "^1.0.0",
     "@types/glob": "^8.1.0",
     "@types/node": "^22.7.5",
     "@typescript-eslint/eslint-plugin": "^8.10.0",
@@ -58,7 +59,7 @@
   },
   "files": [
     "dist/**",
-    "readme.md",
+    "README.md",
     "LICENSE",
     "package.json",
     "examples/fake-api.config.cjs",
