@@ -55,9 +55,9 @@
     "README.md",
     "LICENSE",
     "package.json",
-    "examples/fake-api.config.cjs",
-    "examples/fake-api.config.js",
-    "examples/fake-api.config.ts",
+    "examples/vivid-front.config.cjs",
+    "examples/vivid-front.config.js",
+    "examples/vivid-front.config.ts",
     "create-config.js"
   ],
   "types": "dist/index.d.ts",

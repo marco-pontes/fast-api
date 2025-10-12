@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Postinstall script: creates fake-api.config.js in the consumer project if it doesn't exist
-// It copies the template from our package examples/fake-api.config.js
+// Postinstall script: creates vivid-front.config.js in the consumer project if it doesn't exist
+// It copies the template from our package examples/vivid-front.config.js
 
 import fs from 'fs';
 import path from 'path';
@@ -57,7 +57,7 @@ try {
     try { if (fs.existsSync(path.join(consumerRoot, 'tsconfig.json'))) hasTypescript = true; } catch {}
   }
   const isModule = consumerType === 'module';
-  const fileName = hasTypescript ? 'fake-api.config.ts' : (isModule ? 'fake-api.config.js' : 'fake-api.config.cjs');
+  const fileName = hasTypescript ? 'vivid-front.config.ts' : (isModule ? 'vivid-front.config.js' : 'vivid-front.config.cjs');
   const targetPath = path.join(consumerRoot, fileName);
 
   if (fs.existsSync(targetPath)) {
@@ -70,7 +70,7 @@ try {
   const templatePath = path.join(
     pkgRoot,
     'examples',
-    hasTypescript ? 'fake-api.config.ts' : (isModule ? 'fake-api.config.js' : 'fake-api.config.cjs'),
+    hasTypescript ? 'vivid-front.config.ts' : (isModule ? 'vivid-front.config.js' : 'vivid-front.config.cjs'),
   );
 
   if (!fs.existsSync(templatePath)) {
@@ -94,9 +94,9 @@ try {
 }`;
     let content;
     if (hasTypescript) {
-      content = `// fake-api.config.ts (TypeScript)\nexport interface FakeApiExampleConfig {\n  port: number;\n  apiDir: string;\n  collectionsDir: string;\n  wildcardChar: string;\n  routeFileExtension?: 'js' | 'ts';\n  http?: {\n    endpoints: Record<string, Record<string, { baseUrl: string; headers?: Record<string, string> }>>;\n  };\n}\n\nconst config: FakeApiExampleConfig = ${obj};\n\nexport default config;\n`;
+      content = `// vivid-front.config.ts (TypeScript)\nexport interface FakeApiExampleConfig {\n  port: number;\n  apiDir: string;\n  collectionsDir: string;\n  wildcardChar: string;\n  routeFileExtension?: 'js' | 'ts';\n  http?: {\n    endpoints: Record<string, Record<string, { baseUrl: string; headers?: Record<string, string> }>>;\n  };\n}\n\nconst config: FakeApiExampleConfig = ${obj};\n\nexport default config;\n`;
     } else {
-      content = isModule ? `// fake-api.config.js (ESM)\nexport default ${obj};\n` : `// fake-api.config.cjs (CJS)\nmodule.exports = ${obj};\n`;
+      content = isModule ? `// vivid-front.config.js (ESM)\nexport default ${obj};\n` : `// vivid-front.config.cjs (CJS)\nmodule.exports = ${obj};\n`;
     }
     fs.writeFileSync(targetPath, content, 'utf8');
     console.log(`Created ${fileName} using fallback template at`, targetPath);
@@ -117,6 +117,6 @@ try {
   console.log(`Created ${fileName} at`, targetPath);
 } catch (err) {
   // Non-fatal; do not block installation
-  console.warn('[fake-api] postinstall could not create fake-api.config.js:', err?.message || err);
+  console.warn('[fake-api] postinstall could not create vivid-front.config.js:', err?.message || err);
   process.exit(0);
 }

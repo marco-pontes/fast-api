@@ -127,7 +127,7 @@ export function create(endpointName: string, options?: CreateOptions): Client {
     const factory = buildFactory(injected as HttpClientConfig);
     return factory.create(endpointName, options);
   }
-  // 2) Node/dev: fallback to localhost:<port> from fake-api.config.* (synchronous load in Node only)
+  // 2) Node/dev: fallback to localhost:<port> from vivid-front.config.* (synchronous load in Node only)
   const nodePort = (() => {
     try {
       if (!isNodeRuntime()) return undefined;

@@ -22,11 +22,11 @@ describe('utils/bundler setupHttpClientEndpoints', () => {
     vi.resetModules();
   });
 
-  it('loads fake-api.config.ts from project root even when cwd is nested (Vite-like)', async () => {
+  it('loads vivid-front.config.ts from project root even when cwd is nested (Vite-like)', async () => {
     // Create project root with package.json and TS config file
     fs.writeFileSync(path.join(tmpRoot, 'package.json'), JSON.stringify({ name: 'proj', type: 'module' }), 'utf8');
     const cfgCjs = `module.exports = { port: 5011, apiDir: 'api', collectionsDir: 'collections', wildcardChar: '_', http: { endpoints: { api: { prod: { baseUrl: 'https://x' } } } } }`;
-    fs.writeFileSync(path.join(tmpRoot, 'fake-api.config.cjs'), cfgCjs, 'utf8');
+    fs.writeFileSync(path.join(tmpRoot, 'vivid-front.config.cjs'), cfgCjs, 'utf8');
 
     // Simulate IDE/build tool nested cwd: projectRoot/tools/dev
     const nested = path.join(tmpRoot, 'tools', 'dev');

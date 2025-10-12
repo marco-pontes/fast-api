@@ -17,11 +17,11 @@ export function getConfigCandidatePaths(baseDir?: string): string[] {
   const base = baseDir || resolveBaseDir();
   // Order per spec: start with explicit extensions to remove ambiguity, then TS, then fallback js
   return [
-    path.join(base, 'fake-api.config.cjs'),
-    path.join(base, 'fake-api.config.mjs'),
-    path.join(base, 'fake-api.config.cts'),
-    path.join(base, 'fake-api.config.ts'),
-    path.join(base, 'fake-api.config.js'),
+    path.join(base, 'vivid-front.config.cjs'),
+    path.join(base, 'vivid-front.config.mjs'),
+    path.join(base, 'vivid-front.config.cts'),
+    path.join(base, 'vivid-front.config.ts'),
+    path.join(base, 'vivid-front.config.js'),
   ];
 }
 

@@ -3,7 +3,7 @@
 Helpers to inject HTTP client endpoint configuration into builds (Vite/Webpack) so your app can call the Fake API with correct base URLs per environment.
 
 What it is
-- Reads your fake-api.config.* file and emits a define map for bundlers.
+- Reads your vivid-front.config.* file and emits a define map for bundlers.
 - Produces a global constant __SIMPLE_FAKE_API_HTTP__ that @vivid-front/http clients can read at runtime.
 
 Install
@@ -37,7 +37,7 @@ module.exports = (env) => ({
 ```
 
 Configuration
-- Requires a fake-api.config.(js|cjs|mjs|ts|cts) in your project root with an http.endpoints map.
+- Requires a vivid-front.config.(js|cjs|mjs|ts|cts) in your project root with an http.endpoints map.
 - In development, baseUrl defaults to http://localhost:<port>.
 
 Node support

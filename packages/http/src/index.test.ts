@@ -47,7 +47,7 @@ describe('index', () => {
     delete (process.env as any).INIT_CWD;
     process.chdir(tmpDir);
     // Write CommonJS config file
-    fs.writeFileSync(path.join(tmpDir, 'fake-api.config.cjs'), "module.exports = { port: 5051, apiDir: 'api', collectionsDir: 'collections', wildcardChar: '_' }", 'utf8');
+    fs.writeFileSync(path.join(tmpDir, 'vivid-front.config.cjs'), "module.exports = { port: 5051, apiDir: 'api', collectionsDir: 'collections', wildcardChar: '_' }", 'utf8');
 
     try {
       vi.resetModules();

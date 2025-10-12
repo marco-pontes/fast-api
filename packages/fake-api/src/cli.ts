@@ -22,7 +22,7 @@ async function createConfigFile() {
       try { if (fs.existsSync(path.join(cwd, 'tsconfig.json'))) hasTypescript = true; } catch {}
     }
     const isModule = consumerType === 'module';
-    const fileName = hasTypescript ? 'fake-api.config.ts' : (isModule ? 'fake-api.config.js' : 'fake-api.config.cjs');
+    const fileName = hasTypescript ? 'vivid-front.config.ts' : (isModule ? 'vivid-front.config.js' : 'vivid-front.config.cjs');
     const targetPath = path.join(cwd, fileName);
 
     if (fs.existsSync(targetPath)) {
@@ -36,7 +36,7 @@ async function createConfigFile() {
     const templatePath = path.join(
           pkgRoot,
           'examples',
-          hasTypescript ? 'fake-api.config.ts' : (isModule ? 'fake-api.config.js' : 'fake-api.config.cjs'),
+          hasTypescript ? 'vivid-front.config.ts' : (isModule ? 'vivid-front.config.js' : 'vivid-front.config.cjs'),
         );
 
     if (fs.existsSync(templatePath)) {
@@ -66,9 +66,9 @@ async function createConfigFile() {
 }`;
     let fallback: string;
     if (hasTypescript) {
-      fallback = `// fake-api.config.ts (TypeScript)\nexport interface FakeApiExampleConfig {\n  port: number;\n  apiDir: string;\n  collectionsDir: string;\n  wildcardChar: string;\n  routeFileExtension?: 'js' | 'ts';\n  http?: {\n    endpoints: Record<string, Record<string, { baseUrl: string; headers?: Record<string, string> }>>;\n  };\n}\n\nconst config: FakeApiExampleConfig = ${obj};\n\nexport default config;\n`;
+      fallback = `// vivid-front.config.ts (TypeScript)\nexport interface FakeApiExampleConfig {\n  port: number;\n  apiDir: string;\n  collectionsDir: string;\n  wildcardChar: string;\n  routeFileExtension?: 'js' | 'ts';\n  http?: {\n    endpoints: Record<string, Record<string, { baseUrl: string; headers?: Record<string, string> }>>;\n  };\n}\n\nconst config: FakeApiExampleConfig = ${obj};\n\nexport default config;\n`;
     } else {
-      fallback = isModule ? `// fake-api.config.js (ESM)\nexport default ${obj};\n` : `// fake-api.config.cjs (CJS)\nmodule.exports = ${obj};\n`;
+      fallback = isModule ? `// vivid-front.config.js (ESM)\nexport default ${obj};\n` : `// vivid-front.config.cjs (CJS)\nmodule.exports = ${obj};\n`;
     }
     fs.writeFileSync(targetPath, fallback, 'utf8');
     console.log(`Created ${fileName} using fallback template`);

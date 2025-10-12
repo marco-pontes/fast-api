@@ -14,11 +14,11 @@ export function loadUserConfigFile(): any {
     }
     if (DEBUG) { try { console.log('fake-api/bundler[debug]: loadVividFrontConfigSync returned undefined; building tried paths list'); } catch {} }
     const tried = [
-        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.js'),
-        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.cjs'),
-        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.mjs'),
-        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.ts'),
-        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'fake-api.config.cts'),
+        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'vivid-front.config.js'),
+        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'vivid-front.config.cjs'),
+        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'vivid-front.config.mjs'),
+        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'vivid-front.config.ts'),
+        path.join(process.env.INIT_CWD && fs.existsSync(path.join(process.env.INIT_CWD, 'package.json')) ? process.env.INIT_CWD! : process.cwd(), 'vivid-front.config.cts'),
     ];
     if (DEBUG) {
         try {
@@ -36,7 +36,7 @@ export function loadUserConfigFile(): any {
 }
 
 /**
- * Lê e valida as configurações da Simple Fake API a partir do arquivo fake-api.config.* de forma síncrona.
+ * Lê e valida as configurações da Simple Fake API a partir do arquivo vivid-front.config.* de forma síncrona.
  * @returns {VividFrontConfig} O objeto de configuração validado.
  * @throws {Error} Se o caractere curinga for inválido, o processo é encerrado.
  */

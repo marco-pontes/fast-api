@@ -44,7 +44,7 @@ export function setupHttpClientEndpoints(environment: string): Record<string, an
   try {
     const initCwd = process.env.INIT_CWD;
     const baseDir = initCwd && fs.existsSync(path.join(initCwd, 'package.json')) ? initCwd : process.cwd();
-    const possible = ['fake-api.config.js','fake-api.config.cjs','fake-api.config.mjs','fake-api.config.ts','fake-api.config.cts']
+    const possible = ['vivid-front.config.js','vivid-front.config.cjs','vivid-front.config.mjs','vivid-front.config.ts','vivid-front.config.cts']
       .map(f => path.join(baseDir, f));
     const picked = possible.find(p => fs.existsSync(p));
     if (picked) {

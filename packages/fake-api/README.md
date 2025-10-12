@@ -4,7 +4,7 @@ Create a simple fake API from your filesystem structure. Includes a CLI and runt
 
 What it is
 - A development-time server to mock backend endpoints.
-- Reads configuration from fake-api.config.* in your project root.
+- Reads configuration from vivid-front.config.* in your project root.
 - Supports collections loading and dynamic route mapping.
 
 Install
@@ -28,7 +28,7 @@ start();
 ```
 
 Configuration
-- fake-api.config.(js|cjs|mjs|ts|cts) exported object includes:
+- vivid-front.config.(js|cjs|mjs|ts|cts) exported object includes:
   - port: number
   - apiDir: string
   - collectionsDir: string
