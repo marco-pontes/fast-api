@@ -1,5 +1,5 @@
 import { DEFAULT_CONFIG, VALID_WILDCARD_CHARS } from './utils/constants.js';
-import type { VividFrontConfig } from '@/types.js';
+import type { VividFrontConfig } from './types.js';
 import { loadVividFrontConfigSync } from './utils/vivid-front-config-file.js';
 import path from "path";
 import fs from "fs";

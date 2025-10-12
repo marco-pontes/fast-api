@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import type { VividFrontConfig } from '@/types';
+import type { VividFrontConfig } from '../types';
 import { resolveBaseDir } from './compatibility.js';
 import { createRequire } from 'module';
 
