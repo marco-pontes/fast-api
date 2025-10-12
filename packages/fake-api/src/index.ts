@@ -78,3 +78,6 @@ export const start = (): void => {
     console.log(`URL base: http://localhost:${config.port}`);
   });
 };
+
+// Also re-export Express Request/Response types from the http subpath
+export type { Request, Response } from 'express';

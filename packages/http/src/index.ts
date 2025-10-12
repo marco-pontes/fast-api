@@ -9,14 +9,12 @@ import type {
   Environment,
   CreateOptions,
   Client,
-} from '@/types.js';
+} from './types.js';
 import { isNodeRuntime } from '@vivid-front/commons';
 import { loadConfigFromFile } from '@vivid-front/commons';
 // HTTP client reads build-time injected config; no legacy package.json support
 // Re-export the Client type for consumers importing from the http subpath
-export type { Client } from '@/types.js';
-// Also re-export Express Request/Response types from the http subpath
-export type { Request, Response } from 'express';
+export type { Client };
 
 /**
  * Resolve current environment name for selecting endpoint configuration.
