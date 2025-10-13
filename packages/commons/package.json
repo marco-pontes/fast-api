@@ -1,6 +1,6 @@
 {
   "name": "@vivid-front/commons",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "A Node.js library for creating fake APIs from file structure.",
   "main": "dist/index.js",
   "type": "module",
@@ -30,8 +30,8 @@
   "author": "Marco Aurelio Pontes",
   "license": "MIT",
   "dependencies": {
-    "ts-node": "^10.9.2",
-    "jiti": "^2.0.0"
+    "jiti": "^2.0.0",
+    "ts-node": "^10.9.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",
