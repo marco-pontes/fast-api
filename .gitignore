@@ -14,7 +14,7 @@ yarn-error.log*
 /.pnp
 .pnp.js
 .vscode/*
-
+lerna-debug.log
 
 # macOS system files
 .DS_Store
