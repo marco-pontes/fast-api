@@ -1,6 +1,6 @@
 {
   "name": "@vivid-front/http",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "A Node.js library for creating fake APIs from file structure.",
   "main": "dist/index.js",
   "type": "module",
@@ -31,8 +31,7 @@
   "author": "Marco Aurelio Pontes",
   "license": "MIT",
   "dependencies": {
-    "express": "^5.1.0",
-    "@vivid-front/commons": "latest"
+    "express": "^5.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",

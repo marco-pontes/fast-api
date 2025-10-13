@@ -10,8 +10,6 @@ import type {
   CreateOptions,
   Client,
 } from './types.js';
-import { isNodeRuntime } from '@vivid-front/commons';
-import { loadConfigFromFile } from '@vivid-front/commons';
 // HTTP client reads build-time injected config; no legacy package.json support
 // Re-export the Client type for consumers importing from the http subpath
 export type { Client };
@@ -123,20 +121,6 @@ export function create(endpointName: string, options?: CreateOptions): Client {
   const injected = resolveInjectedConfig();
   if (injected && injected.endpoints) {
     const factory = buildFactory(injected as HttpClientConfig);
-    return factory.create(endpointName, options);
-  }
-  // 2) Node/dev: fallback to localhost:<port> from vivid-front.config.* (synchronous load in Node only)
-  const nodePort = (() => {
-    try {
-      if (!isNodeRuntime()) return undefined;
-      const cfg: any = loadConfigFromFile();
-      return cfg?.port as number | undefined;
-    } catch {
-      return undefined;
-    }
-  })();
-  if (nodePort) {
-    const factory = buildFactory({ endpoints: {} as any } as HttpClientConfig, `http://localhost:${nodePort}`);
     return factory.create(endpointName, options);
   }
   // Last resort: error
