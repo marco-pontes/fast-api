@@ -1,6 +1,7 @@
 {
   "name": "root",
   "private": true,
+  "version": "1.4.5",
   "engines": {
     "node": "^22.18.0"
   },
