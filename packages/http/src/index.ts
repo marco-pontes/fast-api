@@ -110,7 +110,7 @@ function resolveInjectedConfig(): any | undefined {
     // Value should be injected at build time by bundlers using the helper in bundler subpath (@vivid-front/fake-api/bundler)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const anyGlobal: any = (typeof globalThis !== 'undefined') ? (globalThis as any) : {};
-    return anyGlobal.__SIMPLE_FAKE_API_HTTP__;
+    return anyGlobal.__FAKE_API_HTTP__;
   } catch {
     return undefined;
   }
@@ -124,5 +124,5 @@ export function create(endpointName: string, options?: CreateOptions): Client {
     return factory.create(endpointName, options);
   }
   // Last resort: error
-  throw new Error('fake-api/http: no configuration provided. Provide build-time config via setupHttpClientEndpoints in your bundler or inject __SIMPLE_FAKE_API_HTTP__');
+  throw new Error('fake-api/http: no configuration provided. Provide build-time config via setupHttpClientEndpoints in your bundler or inject __FAKE_API_HTTP__');
 }

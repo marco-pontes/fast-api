@@ -21,7 +21,7 @@ describe('index', () => {
   it('uses injected config when provided', async () => {
     // simulate bundler injection with env-style mapping
     // @ts-ignore
-    globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
+    globalThis.__FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
     delete process.env.NODE_ENV; // ensure dev
     const { create } = await import('./index');
     const client = create('api');
@@ -29,13 +29,13 @@ describe('index', () => {
     expect(fetchSpy).toHaveBeenCalledWith('http://injected/users', expect.objectContaining({ method: 'GET' }));
     // cleanup
     // @ts-ignore
-    delete globalThis.__SIMPLE_FAKE_API_HTTP__;
+    delete globalThis.__FAKE_API_HTTP__;
   });
 
   it('falls back to localhost:port from config file when no HTTP injection (Node only)', async () => {
     // Ensure no HTTP injection
     // @ts-ignore
-    delete globalThis.__SIMPLE_FAKE_API_HTTP__;
+    delete globalThis.__FAKE_API_HTTP__;
 
     // Create a temporary project root with a config file
     const fs = await import('fs');
@@ -66,21 +66,21 @@ describe('index', () => {
   it('throws helpful error when neither HTTP injection nor config file present', async () => {
     // Ensure no globals are set
     // @ts-ignore
-    delete globalThis.__SIMPLE_FAKE_API_HTTP__;
+    delete globalThis.__FAKE_API_HTTP__;
     vi.resetModules();
     vi.doMock('./utils/fake-api-config-file', () => ({
       loadVividFrontConfigSync: () => undefined,
     }));
     const { create: createClient } = await import('./index');
     expect(() => createClient('missing')).toThrow(
-      'fake-api/http: no configuration provided. Provide build-time config via setupHttpClientEndpoints in your bundler or inject __SIMPLE_FAKE_API_HTTP__',
+      'fake-api/http: no configuration provided. Provide build-time config via setupHttpClientEndpoints in your bundler or inject __FAKE_API_HTTP__',
     );
   });
 
   it('json helpers set content-type for post/put/patch', async () => {
     // Use injected base
     // @ts-ignore
-    globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
+    globalThis.__FAKE_API_HTTP__ = { endpoints: { api: { dev: { baseUrl: 'http://injected' } } } };
     delete process.env.NODE_ENV;
     const { create } = await import('./index');
     const client = create('api');
@@ -93,15 +93,15 @@ describe('index', () => {
       expect(headers.get('content-type')).toBe('application/json');
     }
     // @ts-ignore
-    delete globalThis.__SIMPLE_FAKE_API_HTTP__;
+    delete globalThis.__FAKE_API_HTTP__;
   });
 
   it('throws when endpoint name not found under injected config', async () => {
     // @ts-ignore
-    globalThis.__SIMPLE_FAKE_API_HTTP__ = { endpoints: { known: { baseUrl: 'http://x' } } };
+    globalThis.__FAKE_API_HTTP__ = { endpoints: { known: { baseUrl: 'http://x' } } };
     const { create } = await import('./index');
     expect(() => create('missing')).toThrow(/endpoint "missing" not found/);
     // @ts-ignore
-    delete globalThis.__SIMPLE_FAKE_API_HTTP__;
+    delete globalThis.__FAKE_API_HTTP__;
   });
 });

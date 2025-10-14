@@ -41,8 +41,8 @@ describe('utils/bundler setupHttpClientEndpoints', () => {
 
     const defineObj = setupHttpClientEndpoints('development');
     expect(defineObj && typeof defineObj).toBe('object');
-    // Should inject __SIMPLE_FAKE_API_HTTP__ with endpoints map (dev computed from port)
-    const injected = JSON.parse(defineObj.__SIMPLE_FAKE_API_HTTP__);
+    // Should inject __FAKE_API_HTTP__ with endpoints map (dev computed from port)
+    const injected = JSON.parse(defineObj.__FAKE_API_HTTP__);
     expect(injected.endpoints).toBeDefined();
   });
 });

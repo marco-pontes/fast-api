@@ -4,7 +4,7 @@ HTTP utilities used by the Fake API runtime and clients.
 
 What it is
 - A thin wrapper around Express server utilities used by @vivid-front/fake-api.
-- Reads endpoint configuration from the global __SIMPLE_FAKE_API_HTTP__ when available (injected by @vivid-front/bundler).
+- Reads endpoint configuration from the global __FAKE_API_HTTP__ when available (injected by @vivid-front/bundler).
 
 Install
 - npm: npm install @vivid-front/http
@@ -14,7 +14,7 @@ Install
 Usage (client-side consumption example)
 ```ts
 // When built with @vivid-front/bundler, the global will exist:
-const cfg = (globalThis as any).__SIMPLE_FAKE_API_HTTP__;
+const cfg = (globalThis as any).__FAKE_API_HTTP__;
 const baseUrl = cfg?.endpoints?.default?.baseUrl || 'http://localhost:3333';
 ```
 

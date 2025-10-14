@@ -4,7 +4,7 @@ Helpers to inject HTTP client endpoint configuration into builds (Vite/Webpack) 
 
 What it is
 - Reads your vivid-front.config.* file and emits a define map for bundlers.
-- Produces a global constant __SIMPLE_FAKE_API_HTTP__ that @vivid-front/http clients can read at runtime.
+- Produces a global constant __FAKE_API_HTTP__ that @vivid-front/http clients can read at runtime.
 
 Install
 - npm: npm install @vivid-front/bundler
