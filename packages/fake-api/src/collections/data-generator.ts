@@ -37,13 +37,10 @@ export async function generate(schema: any, minItems?: number, maxItems?: number
     effectiveMax = Math.max(0, Math.floor(effectiveMax));
     if (effectiveMin > effectiveMax) effectiveMin = effectiveMax;
 
-    try { console.log('data-generator: computed effectiveMin=', effectiveMin, 'effectiveMax=', effectiveMax); } catch {}
     (schemaWithCount as any).minItems = effectiveMin;
     (schemaWithCount as any).maxItems = effectiveMax;
   }
 
-  // Usa o `JSONSchemaFaker.resolve` para gerar os dados de forma assíncrona.
-  try { console.log('data-generator: schemaWithCount before resolve =', JSON.stringify(schemaWithCount)); } catch {}
   // Extra guard: if minItems somehow exceeds maxItems due to external mutation, clamp.
   if ((schemaWithCount as any).type === 'array' && typeof (schemaWithCount as any).minItems === 'number' && typeof (schemaWithCount as any).maxItems === 'number' && (schemaWithCount as any).minItems > (schemaWithCount as any).maxItems) {
     (schemaWithCount as any).minItems = (schemaWithCount as any).maxItems;
